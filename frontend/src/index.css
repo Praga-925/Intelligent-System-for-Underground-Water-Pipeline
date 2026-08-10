@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 222 47% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 12%;
+
+    --primary: 187 72% 51%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 29% 94%;
+    --secondary-foreground: 222 34% 20%;
+
+    --muted: 210 26% 94%;
+    --muted-foreground: 217 13% 45%;
+
+    --accent: 187 72% 51%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 26% 86%;
+    --input: 214 26% 86%;
+    --ring: 187 72% 51%;
+
+    --radius: 0.75rem;
+
+    /* Risk colors */
+    --risk-high: 0 72% 51%;
+    --risk-high-glow: 0 72% 51%;
+    --risk-medium: 32 95% 52%;
+    --risk-medium-glow: 32 95% 52%;
+    --risk-low: 142 71% 45%;
+    --risk-low-glow: 142 71% 45%;
+
+    /* Surfaces */
+    --surface-elevated: 0 0% 100%;
+    --surface-glass: 210 33% 97%;
+
+    /* Chart colors */
+    --chart-1: 187 72% 51%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 32 95% 52%;
+    --chart-4: 0 72% 51%;
+    --chart-5: 214 84% 56%;
+
+    /* Glow */
+    --glow-primary: 187 72% 51%;
+    --glow-cyan: 187 72% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: radial-gradient(circle at top left, hsl(190 80% 95%), transparent 35%),
+      radial-gradient(circle at top right, hsl(215 90% 96%), transparent 30%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(210 40% 99%));
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-card/90 backdrop-blur-md border border-border/70 rounded-xl shadow-sm;
+  }
+  .glow-border-cyan {
+    box-shadow: 0 0 18px -12px hsl(var(--primary) / 0.35), inset 0 1px 0 hsl(var(--primary) / 0.12);
+  }
+  .risk-glow-high {
+    box-shadow: 0 0 20px -5px hsl(var(--risk-high) / 0.3);
+  }
+  .risk-glow-medium {
+    box-shadow: 0 0 20px -5px hsl(var(--risk-medium) / 0.3);
+  }
+  .risk-glow-low {
+    box-shadow: 0 0 20px -5px hsl(var(--risk-low) / 0.3);
+  }
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-[hsl(200,80%,65%)];
+  }
+}
